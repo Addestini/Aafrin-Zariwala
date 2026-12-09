@@ -181,7 +181,8 @@ section{position:relative}
 .sub-head p{font-size:13.5px;color:var(--ink3);margin-top:4px}
 .slider{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .slide-track{display:flex;gap:16px;width:max-content;animation:marq 30s linear infinite;padding:12px 0 24px}
-.slider:hover .slide-track,.slider.paused .slide-track{animation-play-state:paused}
+.slider.paused .slide-track,.slider.hold .slide-track{animation-play-state:paused}
+@media(hover:hover){.slider:hover .slide-track{animation-play-state:paused}}
 .scard{width:190px;height:338px;border-radius:20px;overflow:hidden;flex-shrink:0;position:relative;background:#fff;border:1px solid var(--line);box-shadow:0 16px 34px -20px rgba(15,23,42,.45);transition:transform .5s var(--ease)}
 .scard:hover{transform:translateY(-8px)}
 .scard>img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;color:transparent}
@@ -523,9 +524,12 @@ footer .p b{color:var(--ink)}
 .card-foot .s{margin-bottom:0}
 .final-card{padding-bottom:24px!important}
 /* thinner credit ribbon */
-.credit-ribbon{padding:4px 0}
-.credit-ribbon span{font-size:10.5px;letter-spacing:1.2px}
-.credit-ribbon .brand{padding:1px 8px;border-radius:5px}
+.credit-ribbon{padding:7px 0}
+.credit-ribbon span{font-size:11.5px;letter-spacing:1.3px}
+.credit-ribbon .brand{padding:2px 9px;border-radius:6px}
+/* founder avatar photo */
+.sign i{width:48px;height:48px;overflow:hidden;border:2px solid var(--coral);flex-shrink:0}
+.sign i img{width:100%;height:100%;object-fit:cover;object-position:center top}
 /* yellow backgrounds -> dark text */
 .pill b{color:var(--wine)}
 .fi.open .fnum b{color:var(--wine)}
@@ -816,6 +820,8 @@ document.querySelectorAll('[data-bind="name"]').forEach(e=>e.textContent=CONFIG.
 document.querySelectorAll('[data-bind="short"]').forEach(e=>e.textContent=CONFIG.shortName||CONFIG.name);
 document.querySelectorAll('[data-bind="phone"]').forEach(e=>e.textContent=CONFIG.phoneDisplay);
 $('initial').textContent=CONFIG.name.trim().charAt(0).toUpperCase();
+/* founder sign: show main photo instead of initial (falls back to letter if image fails) */
+if(CONFIG.journeyImage){const im=new Image();im.alt=CONFIG.name;im.onload=()=>{$('initial').textContent='';$('initial').appendChild(im);};im.src=CONFIG.journeyImage;}
 $('igLink').href=CONFIG.instagram;
 $('journeyImg').src=CONFIG.journeyImage;
 
@@ -849,8 +855,11 @@ document.addEventListener('click',e=>{
   if(ph){$('lbImg').src=ph.src;$('lightbox').classList.add('active');document.body.style.overflow='hidden';return;}
   if(!e.target.closest('#slider'))slider.classList.remove('paused');
 });
-$('lightbox').addEventListener('click',()=>{$('lightbox').classList.remove('active');document.body.style.overflow='';});
-slider.addEventListener('touchstart',()=>slider.classList.add('paused'),{passive:true});
+$('lightbox').addEventListener('click',()=>{$('lightbox').classList.remove('active');document.body.style.overflow='';slider.classList.remove('hold');});
+// mobile: pause only while finger is on the slider; resume shortly after lifting
+let holdT;
+slider.addEventListener('touchstart',()=>{clearTimeout(holdT);slider.classList.add('hold');},{passive:true});
+['touchend','touchcancel'].forEach(ev=>slider.addEventListener(ev,()=>{clearTimeout(holdT);holdT=setTimeout(()=>slider.classList.remove('hold'),700);},{passive:true}));
 
 /* FAQ */
 $('faqList').innerHTML=CONFIG.faq.map(([q,a],i)=>{const n=String(i+1).padStart(2,'0');return `
