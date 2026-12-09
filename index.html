@@ -488,6 +488,44 @@ footer .p b{color:var(--ink)}
 .steps{padding-top:46px;padding-bottom:46px}
 .record{padding-top:44px}
 .faq{padding-bottom:50px}
+/* ═══ UPDATE (Aafrin) ═══ */
+/* ₹2L+ badge moved up so it doesn't cover the face */
+/* stats: all 3 cards below coach section, on light bg */
+.coach{padding-bottom:56px}
+.stats{margin-top:0!important;padding-top:28px}
+/* no white space at page end */
+.final{padding-bottom:0!important}
+.final-card{border-radius:28px 28px 0 0}
+@media(max-width:600px){.final .wrap{padding:0}.final-card{border-radius:26px 26px 0 0}}
+/* ═══ UPDATE 2 (Aafrin) ═══ */
+/* photo badges slightly tilted */
+.float.f1{rotate:5deg}
+.float.f2{rotate:5deg}
+/* wave on top of One Message box (same as hero) */
+.final-card{border-radius:0!important;padding-top:90px}
+.top-wave{top:-1px;bottom:auto;transform:scaleY(-1)}
+.final{background:var(--bg2);padding-top:0!important}
+.top-wave .wv.front path{fill:var(--bg2)}
+
+/* credit ribbon at page end */
+.credit-ribbon{background:#FACC15;padding:11px 0}
+.credit-track{animation-duration:30s}
+.credit-ribbon span{color:#111;font-weight:700}
+.credit-ribbon span::after{color:#111}
+/* badges a bit smaller */
+.float{padding:8px 11px;gap:8px;font-size:11px}
+.float b{font-size:15px}
+.float i{width:28px;height:28px;font-size:14px;border-radius:9px}
+/* credit ribbon: brand highlighted */
+.credit-ribbon .ct{font-style:normal}
+.credit-ribbon .brand{display:inline-block;background:#0F172A;color:#FACC15;padding:3px 10px;border-radius:6px;margin:0 2px;letter-spacing:1.5px}
+/* less gap under signature line */
+.card-foot .s{margin-bottom:0}
+.final-card{padding-bottom:24px!important}
+/* thinner credit ribbon */
+.credit-ribbon{padding:4px 0}
+.credit-ribbon span{font-size:10.5px;letter-spacing:1.2px}
+.credit-ribbon .brand{padding:1px 8px;border-radius:5px}
 /* yellow backgrounds -> dark text */
 .pill b{color:var(--wine)}
 .fi.open .fnum b{color:var(--wine)}
@@ -704,6 +742,10 @@ footer .p b{color:var(--ink)}
   <div class="wrap">
     <div class="final-card rv">
       <div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>
+      <div class="hero-wave top-wave" aria-hidden="true">
+        <svg class="wv back" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0,55 C240,15 480,95 720,55 C960,15 1200,95 1440,55 C1680,15 1920,95 2160,55 C2400,15 2640,95 2880,55 L2880,100 L0,100 Z"/></svg>
+        <svg class="wv front" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0,65 C240,100 480,30 720,65 C960,100 1200,30 1440,65 C1680,100 1920,30 2160,65 C2400,100 2640,30 2880,65 L2880,100 L0,100 Z"/></svg>
+      </div>
       <div class="final-in">
         <h2 class="final-h">One Message.<br/><span>One Decision.</span><br/>One New Life.</h2>
         <p class="final-p">Financial freedom doesn't come from waiting. It starts with a single WhatsApp message.</p>
@@ -721,13 +763,14 @@ footer .p b{color:var(--ink)}
         <div class="card-foot">
   <div>🌟 Empower with skills • 🌈 Support every vision • 🚀 Dreams to direction</div>
   <div class="s">❤️ With Strength &amp; Sincerity, <span data-bind="name"></span></div>
-  <div class="p">Powered by <b>Ad Destini</b></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- CREDIT RIBBON -->
+<div class="ribbon credit-ribbon"><div class="ribbon-track credit-track" id="creditRibbon"></div></div>
 
 <div class="sticky" id="sticky"><button class="btn" onclick="openFormModal('Sticky CTA')"><svg><use href="#wa"/></svg>Connect on WhatsApp</button></div>
 
@@ -777,6 +820,7 @@ $('igLink').href=CONFIG.instagram;
 $('journeyImg').src=CONFIG.journeyImage;
 
 /* ribbon */
+$('creditRibbon').innerHTML=Array(10).fill('<span><i class="ct">Designed &amp; Developed by <b class="brand">Ad Destini – Marketing Agency</b></i></span>').join('');
 $('ribbon').innerHTML=[...CONFIG.ribbon,...CONFIG.ribbon,...CONFIG.ribbon,...CONFIG.ribbon].map(t=>`<span>${t}</span>`).join('');
 
 /* video facade: thumbnail + single play; one click = play */
@@ -784,7 +828,7 @@ const ytSrc=id=>`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=
 const ALLOW='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
 function facade(id,label,isShort){
   const thumb=isShort?`https://i.ytimg.com/vi/${id}/oar2.jpg`:`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-  return `<div class="yt-face" data-id="${id}"><img src="${thumb}" alt="${label}" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'"/><button class="yt-play" aria-label="Play ${label}"><svg><use href="#play"/></svg></button><div class="yt-label">${label}</div></div>`;
+  return `<div class="yt-face" data-id="${id}"><img src="${thumb}" alt="${label}" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'"/><button class="yt-play" aria-label="Play ${label}"><svg><use href="#play"/></svg></button></div>`;
 }
 $('ytStack').innerHTML=CONFIG.longVideos.map((id,i)=>`<div class="vcard rv" style="transition-delay:${i*.1}s"><div class="yt-wide">${facade(id,'Client Result '+(i+1),false)}</div></div>`).join('');
 const items=[...CONFIG.shorts.map((id,i)=>({t:'s',v:id,l:'Client Result '+(CONFIG.longVideos.length+i+1)})),...CONFIG.photos.map(src=>({t:'p',v:src}))];
